@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gabrielmenezesc.github.io/naty-ervas/sitemap.xml

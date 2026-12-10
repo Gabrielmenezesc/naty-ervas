@@ -6,6 +6,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const cart = header.querySelector('.cart');
   header.innerHTML = '<div class="nav-inner"><a class="brand fruit-brand" href="index.html" aria-label="NATY ERVAS — início"><img src="assets/images/natyervas-frutas.png" alt="NATY ERVAS"></a><nav aria-label="Menu principal"><a href="index.html">Início</a><a href="mercado.html">Produtos</a><a href="contato.html">Contato</a></nav><div class="nav-actions"><a class="social-icon wa" href="https://wa.me/5561993699196" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">' + whatsapp + '</a><a class="social-icon ig" href="https://www.instagram.com/natyervas_saude_e_beleza/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">' + instagram + '</a></div></div>';
   if (cart) header.querySelector('.nav-actions').append(cart);
+  const nav = header.querySelector('nav');
+  nav.id = 'menu-principal';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'nav-toggle';
+  toggle.setAttribute('aria-label', 'Abrir menu');
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<span></span><span></span><span></span>';
+  header.querySelector('.nav-actions').append(toggle);
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); } });
   document.querySelector('.whatsapp')?.remove();
   const hero = document.querySelector('.hero');
   if (hero) {
